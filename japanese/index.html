@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内装和生活日语</title>
+<meta name="claude:search" content="给在日本做内装工作的中文使用者用的日语卡片本。按场景分类：现场用语、工具材料、超市、医院、役所银行、邻居垃圾、交通、日剧常听到的话。每句有汉字、假名、罗马音、中文意思和朗读按钮，按“记住了”后会按间隔重复安排复习。类似单词卡、Anki 闪卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#141a24,#eef1f6);--mut:light-dark(#5b6575,#a3adbf);
+--ai:#1f3a68;--ai2:light-dark(#e8edf6,#18243d);--or:#f26b1d;--line:light-dark(#dde2ea,#26324a);--card:light-dark(#ffffff,#152036);--ok:#1e8a5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.jp{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+header{background:var(--ai);color:#fff;padding:24px max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:end}
+h1{font:800 clamp(32px,6vw,48px)/1.05 "Noto Sans SC",sans-serif;margin:0 0 8px}
+header p{margin:0 0 14px;color:#cfd8ea;max-width:34em}
+.stat{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:20px}
+.stat b{display:block;font-size:30px;line-height:1.1;color:#fff}.stat span{font-size:14px;color:#cfd8ea}
+.stat .due b{color:var(--or)}
+.bar{height:8px;background:#ffffff33;border-radius:4px;overflow:hidden;margin-bottom:22px;max-width:520px}
+.bar i{display:block;height:100%;background:var(--or);width:0}
+header svg{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav button{flex:none;font:600 16px "Noto Sans SC",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+nav button.today[aria-pressed=false]{border-color:var(--or);color:var(--or)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px max(5vw,16px) 4px;max-width:1240px}
+#q{flex:1 1 240px;font:16px "Noto Sans SC",sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tools label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--mut);cursor:pointer}
+.tools input[type=checkbox]{width:22px;height:22px;accent-color:var(--ai)}
+main{padding:8px max(5vw,16px) 48px;max-width:1240px}
+#hint{color:var(--mut);margin:8px 0 14px;font-size:15px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:4px}
+.c .w{font-size:26px;font-weight:700;line-height:1.3}
+.c .k{font-size:17px;color:var(--ai);font-weight:500}
+:root[data-theme=dark] .c .k{color:#9db8ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c .k{color:#9db8ea}}
+.c .r{font-size:14px;color:var(--mut);letter-spacing:.01em}
+.c .z{font-size:18px;font-weight:600;margin-top:4px}
+.c .n{font-size:14px;color:var(--mut)}
+.c .tag{font-size:13px;color:var(--mut)}
+.c .lv{font-size:13px;color:var(--ok);font-weight:600}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.row button{flex:1 1 auto;min-height:46px;font:600 16px "Noto Sans SC",sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--ai2);color:var(--ink);cursor:pointer;padding:0 12px}
+.row .say{flex:0 0 auto;background:var(--ai);color:#fff;border-color:var(--ai)}
+.row .yes{background:var(--ok);color:#fff;border-color:var(--ok)}
+.hide .k,.hide .r,.hide .z,.hide .n{filter:blur(7px);transition:filter .2s}
+.hide .c.open .k,.hide .c.open .r,.hide .c.open .z,.hide .c.open .n{filter:none}
+.hide .c{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.empty{grid-column:1/-1;padding:40px 20px;text-align:center;background:var(--ai2);border-radius:14px}
+.empty b{display:block;font-size:24px;margin-bottom:6px}
+footer{padding:20px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){header{grid-template-columns:1fr}header svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>内装和生活日语</h1>
+    <p>每天几句，听一听、说一说。会了就按“记住了”，过几天它会自己回来让你复习。</p>
+    <div class="stat">
+      <div class="due"><b id="sDue">0</b><span>今天要复习</span></div>
+      <div><b id="sLearn">0</b><span>正在学</span></div>
+      <div><b id="sDone">0</b><span>已经记牢</span></div>
+      <div><b id="sAll">0</b><span>全部句子</span></div>
+    </div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+  <svg viewBox="0 0 300 200" aria-hidden="true">
+    <rect x="0" y="0" width="300" height="200" fill="#2a4a80"/>
+    <rect x="18" y="20" width="160" height="180" fill="#f4f1ea"/>
+    <rect x="18" y="20" width="160" height="180" fill="url(#wp)" opacity=".5"/>
+    <defs><pattern id="wp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 4v12M4 10h12" stroke="#d8d2c4" stroke-width="1.4"/></pattern></defs>
+    <rect x="178" y="20" width="110" height="180" fill="#cfd3da"/>
+    <path d="M178 20h110v180h-110z" fill="none" stroke="#b3b9c3"/>
+    <path d="M196 20v180M214 20v180M232 20v180M250 20v180M268 20v180" stroke="#bcc2cc"/>
+    <rect x="170" y="20" width="16" height="180" fill="#e4e0d6"/>
+    <path d="M178 20l-6 180" stroke="#c9c2b2" stroke-width="2"/>
+    <g>
+      <path d="M210 196l26-150 26 150" fill="none" stroke="#f26b1d" stroke-width="7" stroke-linecap="round"/>
+      <path d="M220 140h32M216 168h40M225 110h22M229 82h14" stroke="#f26b1d" stroke-width="5" stroke-linecap="round"/>
+      <rect x="226" y="40" width="20" height="10" rx="2" fill="#c4520f"/>
+    </g>
+    <g transform="translate(40 150)">
+      <rect width="46" height="40" rx="8" fill="#ffd23f"/>
+      <rect x="0" y="30" width="46" height="10" rx="4" fill="#d9a800"/>
+      <circle cx="23" cy="18" r="10" fill="#1f2530"/>
+      <circle cx="23" cy="18" r="4" fill="#ffd23f"/>
+      <rect x="46" y="22" width="70" height="8" fill="#ffe47a"/>
+      <path d="M56 22v4M66 22v6M76 22v4M86 22v6M96 22v4M106 22v6" stroke="#8a6d00" stroke-width="1.4"/>
+      <rect x="114" y="18" width="5" height="16" fill="#1f2530"/>
+    </g>
+    <text x="34" y="62" font-family="Zen Kaku Gothic New, sans-serif" font-size="26" font-weight="900" fill="#1f3a68">了解です</text>
+    <text x="34" y="92" font-family="Noto Sans SC, sans-serif" font-size="15" fill="#5b6575">明白了</text>
+  </svg>
+</header>
+
+<nav id="tabs" aria-label="分类"></nav>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="搜中文、日文或罗马音，比如：螺丝、ビス、痛" aria-label="搜索">
+  <label><input id="hideAns" type="checkbox"> 先遮住意思（自测用）</label>
+  <label><input id="slow" type="checkbox" checked> 慢速朗读</label>
+</div>
+
+<main>
+  <p id="hint"></p>
+  <div id="list"></div>
+</main>
+
+<footer>
+  朗读用的是手机或电脑自带的日语声音，没有声音的话，在系统设置里添加“日语”语音即可。学习记录只保存在这台设备的浏览器里。“○○”的地方换成具体的地名、东西或身体部位。
+</footer>
+
+<script>
+{
+const CATS=[
+ {id:"today",name:"今日学习"},
+ {id:"site",name:"现场用语"},
+ {id:"tool",name:"工具材料"},
+ {id:"shop",name:"超市便利店"},
+ {id:"med",name:"医院药店"},
+ {id:"office",name:"役所银行"},
+ {id:"home",name:"邻居垃圾"},
+ {id:"train",name:"电车交通"},
+ {id:"tv",name:"日剧常听到"}
+];
+// [日文, 假名, 罗马音, 中文, 备注]
+const DATA={
+site:[
+ ["おはようございます","おはようございます","ohayou gozaimasu","早上好","进现场第一句，一定要说"],
+ ["お疲れ様です","おつかれさまです","otsukaresama desu","辛苦了","见面、打电话、下班时都可以说"],
+ ["よろしくお願いします","よろしくおねがいします","yoroshiku onegaishimasu","请多关照","第一次去新现场时说"],
+ ["了解です","りょうかいです","ryoukai desu","明白了","师傅交代完事情时回答"],
+ ["すみません、もう一度お願いします","すみません、もういちどおねがいします","sumimasen, mou ichido onegaishimasu","不好意思，请再说一遍","听不懂就说，不丢人"],
+ ["これでいいですか？","これでいいですか","kore de ii desu ka","这样可以吗？","做完一部分让师傅确认"],
+ ["どこに置きますか？","どこにおきますか","doko ni okimasu ka","放在哪里？","搬材料时问"],
+ ["何ミリですか？","なんミリですか","nan miri desu ka","多少毫米？","现场尺寸都用毫米"],
+ ["ここを切ってもいいですか？","ここをきってもいいですか","koko o kitte mo ii desu ka","这里可以切吗？",""],
+ ["材料が足りません","ざいりょうがたりません","zairyou ga tarimasen","材料不够了",""],
+ ["ちょっと手伝ってください","ちょっとてつだってください","chotto tetsudatte kudasai","请帮我一下",""],
+ ["終わりました","おわりました","owarimashita","做完了",""],
+ ["次は何をしますか？","つぎはなにをしますか","tsugi wa nani o shimasu ka","接下来做什么？",""],
+ ["危ない！","あぶない","abunai","危险！小心！","听到这句马上停下来看周围"],
+ ["気をつけてください","きをつけてください","ki o tsukete kudasai","请小心",""],
+ ["休憩です","きゅうけいです","kyuukei desu","休息了","一般 10 点、12 点、3 点"],
+ ["片付けます","かたづけます","katazukemasu","我来收拾",""],
+ ["養生をお願いします","ようじょうをおねがいします","youjou o onegaishimasu","请做好保护（贴保护膜）",""],
+ ["図面を見せてください","ずめんをみせてください","zumen o misete kudasai","请给我看一下图纸",""],
+ ["明日は何時からですか？","あしたはなんじからですか","ashita wa nanji kara desu ka","明天几点开始？",""],
+ ["明日の現場はどこですか？","あしたのげんばはどこですか","ashita no genba wa doko desu ka","明天的现场在哪里？",""],
+ ["少し遅れます","すこしおくれます","sukoshi okuremasu","我会晚到一点","打电话时先说“お疲れ様です”"],
+ ["体調が悪いので休みます","たいちょうがわるいのでやすみます","taichou ga warui node yasumimasu","身体不舒服，今天请假",""],
+ ["お先に失礼します","おさきにしつれいします","osaki ni shitsurei shimasu","我先走了","比别人先下班时说"]
+],
+tool:[
+ ["石膏ボード","せっこうボード","sekkou boodo","石膏板","也常简称“ボード”"],
+ ["軽鉄","けいてつ","keitetsu","轻钢龙骨","LGS 也是这个意思"],
+ ["下地","したじ","shitaji","基层、底子","贴墙纸、钉板之前的那一层"],
+ ["クロス","クロス","kurosu","墙纸",""],
+ ["パテ","パテ","pate","腻子",""],
+ ["ビス","ビス","bisu","螺丝",""],
+ ["釘","くぎ","kugi","钉子",""],
+ ["天井","てんじょう","tenjou","天花板",""],
+ ["壁","かべ","kabe","墙",""],
+ ["床","ゆか","yuka","地板",""],
+ ["墨出し","すみだし","sumidashi","放线、弹墨线",""],
+ ["寸法","すんぽう","sunpou","尺寸",""],
+ ["脚立","きゃたつ","kyatatsu","人字梯",""],
+ ["足場","あしば","ashiba","脚手架",""],
+ ["インパクト","インパクト","inpakuto","冲击起子（电动起子）",""],
+ ["丸ノコ","まるノコ","maru noko","圆锯",""],
+ ["カッター","カッター","kattaa","美工刀",""],
+ ["メジャー","メジャー","mejaa","卷尺","也叫“コンベックス”"],
+ ["水平器","すいへいき","suiheiki","水平尺",""],
+ ["現場","げんば","genba","工地、现场",""],
+ ["親方","おやかた","oyakata","师傅、工头",""],
+ ["職人","しょくにん","shokunin","手艺人、师傅",""],
+ ["搬入","はんにゅう","hannyuu","把材料搬进来",""],
+ ["残業","ざんぎょう","zangyou","加班",""],
+ ["日当","にっとう","nittou","日薪",""]
+],
+shop:[
+ ["袋はいりません","ふくろはいりません","fukuro wa irimasen","不要袋子",""],
+ ["袋をください","ふくろをください","fukuro o kudasai","请给我一个袋子",""],
+ ["ポイントカードはありません","ポイントカードはありません","pointo kaado wa arimasen","我没有积分卡","收银员问“ポイントカードは？”时回答"],
+ ["これ、温めてください","これ、あたためてください","kore, atatamete kudasai","这个请帮我加热",""],
+ ["お箸をください","おはしをください","ohashi o kudasai","请给我筷子",""],
+ ["カードで払います","カードではらいます","kaado de haraimasu","我用卡付",""],
+ ["○○はどこですか？","○○はどこですか","○○ wa doko desu ka","○○在哪里？",""],
+ ["これはいくらですか？","これはいくらですか","kore wa ikura desu ka","这个多少钱？",""],
+ ["レシートはいりません","レシートはいりません","reshiito wa irimasen","不要小票",""]
+],
+med:[
+ ["○○が痛いです","○○がいたいです","○○ ga itai desu","○○疼","头＝頭（あたま），肚子＝お腹（おなか），腰＝腰（こし）"],
+ ["熱があります","ねつがあります","netsu ga arimasu","我发烧了",""],
+ ["咳が出ます","せきがでます","seki ga demasu","咳嗽",""],
+ ["昨日からです","きのうからです","kinou kara desu","从昨天开始的",""],
+ ["仕事でけがをしました","しごとでけがをしました","shigoto de kega o shimashita","干活时受伤了","工伤要说清楚，可能能用“労災”（工伤保险）"],
+ ["保険証はこれです","ほけんしょうはこれです","hokenshou wa kore desu","这是我的保险证",""],
+ ["中国語が話せる人はいますか？","ちゅうごくごがはなせるひとはいますか","chuugokugo ga hanaseru hito wa imasu ka","有会说中文的人吗？",""],
+ ["薬は一日何回ですか？","くすりはいちにちなんかいですか","kusuri wa ichinichi nankai desu ka","药一天吃几次？",""],
+ ["救急車をお願いします","きゅうきゅうしゃをおねがいします","kyuukyuusha o onegaishimasu","请叫救护车","日本急救和火警电话是 119"]
+],
+office:[
+ ["もう一度、ゆっくりお願いします","もういちど、ゆっくりおねがいします","mou ichido, yukkuri onegaishimasu","请再慢慢说一遍","最重要的一句"],
+ ["書いてもらえますか？","かいてもらえますか","kaite moraemasu ka","能帮我写下来吗？",""],
+ ["これを出したいです","これをだしたいです","kore o dashitai desu","我想交这个（材料）",""],
+ ["在留カードの更新です","ざいりゅうカードのこうしんです","zairyuu kaado no koushin desu","我来更新在留卡",""],
+ ["住所が変わりました","じゅうしょがかわりました","juusho ga kawarimashita","我搬家了（地址变了）",""],
+ ["どこに書けばいいですか？","どこにかけばいいですか","doko ni kakeba ii desu ka","写在哪里好？",""],
+ ["お金を振り込みたいです","おかねをふりこみたいです","okane o furikomitai desu","我想汇款",""],
+ ["番号札はどこですか？","ばんごうふだはどこですか","bangoufuda wa doko desu ka","在哪里取号？",""]
+],
+home:[
+ ["こんにちは","こんにちは","konnichiwa","你好","白天见到邻居时说"],
+ ["こんばんは","こんばんは","konbanwa","晚上好",""],
+ ["今日は何のゴミの日ですか？","きょうはなんのゴミのひですか","kyou wa nan no gomi no hi desu ka","今天是扔什么垃圾的日子？",""],
+ ["燃えるゴミ","もえるゴミ","moeru gomi","可燃垃圾",""],
+ ["燃えないゴミ","もえないゴミ","moenai gomi","不可燃垃圾",""],
+ ["資源ゴミ","しげんゴミ","shigen gomi","可回收垃圾","瓶、罐、塑料瓶、纸"],
+ ["うるさくてすみません","うるさくてすみません","urusakute sumimasen","吵到您了，对不起",""],
+ ["いつもお世話になっております","いつもおせわになっております","itsumo osewa ni natte orimasu","一直承蒙您关照","很礼貌，邻居、房东都可以用"],
+ ["つまらないものですが","つまらないものですが","tsumaranai mono desu ga","一点小东西（送礼时说）",""]
+],
+train:[
+ ["この電車は○○に行きますか？","このでんしゃは○○にいきますか","kono densha wa ○○ ni ikimasu ka","这班电车去○○吗？",""],
+ ["○○駅はどこですか？","○○えきはどこですか","○○ eki wa doko desu ka","○○站在哪里？",""],
+ ["乗り換えはどこですか？","のりかえはどこですか","norikae wa doko desu ka","在哪里换乘？",""],
+ ["チャージしたいです","チャージしたいです","chaaji shitai desu","我想充值（交通卡）",""],
+ ["次は○○です","つぎは○○です","tsugi wa ○○ desu","下一站是○○","车内广播会这样说"],
+ ["遅延","ちえん","chien","晚点、延误",""],
+ ["ここで降ります","ここでおります","koko de orimasu","我在这里下车","坐出租车或公交时说"]
+],
+tv:[
+ ["そうなんだ","そうなんだ","sou nanda","原来是这样啊",""],
+ ["マジで？","マジで","maji de","真的假的？","年轻人常说，比较随便"],
+ ["大丈夫？","だいじょうぶ","daijoubu","没事吧？",""],
+ ["しょうがない","しょうがない","shouganai","没办法",""],
+ ["なるほど","なるほど","naruhodo","原来如此",""],
+ ["ただいま","ただいま","tadaima","我回来了",""],
+ ["おかえり","おかえり","okaeri","你回来啦",""],
+ ["いただきます","いただきます","itadakimasu","我开动了","吃饭前说"],
+ ["ごちそうさまでした","ごちそうさまでした","gochisousama deshita","我吃好了，谢谢款待",""],
+ ["やばい","やばい","yabai","糟了／太厉害了","好坏都能用，看语气"],
+ ["ちょっと待って","ちょっとまって","chotto matte","等一下",""],
+ ["ごめんね","ごめんね","gomen ne","对不起啦","对熟人说"]
+]};
+const ALL=[];
+for(const c of CATS.slice(1))DATA[c.id].forEach((d,i)=>ALL.push({id:c.id+i,cat:c.id,w:d[0],k:d[1],r:d[2],z:d[3],n:d[4]}));
+const CN=Object.fromEntries(CATS.map(c=>[c.id,c.name]));
+const GAP=[1,2,4,7,15,30];
+const KEY="jp-naisou-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+let ui={tab:"today",hide:false};try{Object.assign(ui,JSON.parse(localStorage.getItem(KEY+"-ui")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(KEY+"-ui",JSON.stringify(ui))}catch(e){}};
+const pad=n=>String(n).padStart(2,"0");
+const day=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+const NEW_PER_DAY=5;
+
+function todayList(){
+  const t=day();
+  const due=ALL.filter(p=>st[p.id]&&st[p.id].due<=t);
+  // new items picked today stay fixed for the day
+  if(!st._new||st._new.d!==t){
+    const fresh=ALL.filter(p=>!st[p.id]).slice(0,NEW_PER_DAY).map(p=>p.id);
+    st._new={d:t,ids:fresh};save();
+  }
+  const nw=st._new.ids.map(id=>ALL.find(p=>p.id===id)).filter(p=>p&&(!st[p.id]||st[p.id].due<=t)&&!due.includes(p));
+  return [...due,...nw];
+}
+function stats(){
+  const t=day();let due=0,learn=0,done=0;
+  for(const p of ALL){const s=st[p.id];if(!s)continue;if(s.due<=t)due++;if(s.lv>=4)done++;else learn++}
+  $("sDue").textContent=todayList().length;$("sLearn").textContent=learn;$("sDone").textContent=done;$("sAll").textContent=ALL.length;
+  $("pbar").style.width=(done/ALL.length*100)+"%";
+}
+function tabs(){
+  $("tabs").innerHTML=CATS.map(c=>`<button type="button" data-t="${c.id}" class="${c.id==="today"?"today":""}" aria-pressed="${ui.tab===c.id}">${c.name}${c.id==="today"?" · "+todayList().length:""}</button>`).join("");
+}
+function level(p){const s=st[p.id];if(!s)return"";if(s.lv>=4)return"已记牢";return"第 "+s.lv+" 轮 · 下次 "+s.due.slice(5).replace("-","月")+"日"}
+function card(p,showCat){
+  return `<article class="c" data-id="${p.id}">
+   ${showCat?`<span class="tag">${CN[p.cat]}</span>`:""}
+   <div class="w jp" lang="ja">${esc(p.w)}</div>
+   ${p.k!==p.w?`<div class="k jp" lang="ja">${esc(p.k)}</div>`:""}
+   <div class="r">${esc(p.r)}</div>
+   <div class="z">${esc(p.z)}</div>
+   ${p.n?`<div class="n">${esc(p.n)}</div>`:""}
+   <div class="lv">${level(p)}</div>
+   <div class="row">
+     <button type="button" class="say" data-a="say" aria-label="朗读">▶ 听</button>
+     <button type="button" data-a="no">还不熟</button>
+     <button type="button" class="yes" data-a="yes">记住了</button>
+   </div></article>`;
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  let items,hint;
+  if(q){items=ALL.filter(p=>[p.w,p.k,p.r,p.z,p.n].join(" ").toLowerCase().includes(q));hint="搜索“"+q+"”：找到 "+items.length+" 句";}
+  else if(ui.tab==="today"){items=todayList();hint="今天：要复习的句子，加上最多 "+NEW_PER_DAY+" 句新句子。每句先听，跟着大声说三遍，再按按钮。";}
+  else{items=ALL.filter(p=>p.cat===ui.tab);hint=CN[ui.tab]+"：共 "+items.length+" 句";}
+  $("hint").textContent=hint;
+  document.body.classList.toggle("hide",ui.hide);
+  $("list").innerHTML=items.length?items.map(p=>card(p,!!q||ui.tab==="today")).join(""):
+    `<div class="empty"><b>今天的都学完了</b>明天再来。想多练的话，点上面的分类随便翻翻。</div>`;
+  stats();tabs();
+}
+let jaVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(text){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text.replace(/○○/g,"なになに"));
+    u.lang="ja-JP";if(jaVoice)u.voice=jaVoice;u.rate=$("slow").checked?0.65:0.95;
+    speechSynthesis.speak(u);
+  }catch(e){$("hint").textContent="这台设备暂时不能朗读，可以在系统设置里添加日语语音。"}
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ui.tab=b.dataset.t;$("q").value="";save();render();window.scrollTo({top:$("tabs").offsetTop,behavior:"smooth"})});
+$("list").addEventListener("click",e=>{
+  const c=e.target.closest(".c");if(!c)return;
+  const p=ALL.find(x=>x.id===c.dataset.id);const b=e.target.closest("button");
+  if(!b){c.classList.toggle("open");return}
+  const a=b.dataset.a;
+  if(a==="say"){say(p.w);c.classList.add("open");return}
+  const s=st[p.id]||{lv:0};
+  if(a==="yes"){s.lv=Math.min(s.lv+1,GAP.length);s.due=day(GAP[s.lv-1])}
+  else{s.lv=0;s.due=day(1)}
+  st[p.id]=s;save();render();
+});
+$("q").addEventListener("input",render);
+$("hideAns").checked=ui.hide;
+$("hideAns").addEventListener("change",e=>{ui.hide=e.target.checked;save();render()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",ALL.map(p=>({"分类":CN[p.cat],"日文":p.w,"假名":p.k,"罗马音":p.r,"中文":p.z,"备注":p.n,"进度":level(p)}))));
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
